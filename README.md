@@ -1,20 +1,26 @@
-# Getting Started with Create React App
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# GitHub user finder (React)
 
-## Initiation
+A single-page React app for searching GitHub users. It shows matching users as cards with their avatar and username, and a "More" button that opens the user's GitHub profile. Built in 2020 with Create React App.
 
-A nice React one page app which will help you to find Github-users' profile, repository and other useful infromation. 
-The dynamic logo from FontAwsome and the navbar from the same color theme of Github. 
+![Search results for "Jack"](Search%20by%20%22Jack%22.png)
 
-### Installation
+## Features
 
-Clone the repo and run "npm install" for node_modules installation. Then you can try to search your name or anyone else from the search bar! Have fun! The following version will have some improvements if needed. 
+- Lists GitHub users on load and searches users by name through the GitHub REST API
+- Loading spinner while requests are running
+- Navbar styled after GitHub's colour theme, with a Font Awesome logo
 
-### At the end
+## Tech stack
 
-Hope I could run some new social media platforms, while their API are not that open as Github. 
-So, wish we could do something more than right now.</p>
+React 17, axios, Create React App.
 
-<p align:center>
-  <img src="https://github.com/bluehawana/Githuber-Finder/blob/main/Search%20by%20%22Jack%22.png">
-<p>
+## Running
+
+The app reads GitHub OAuth app credentials from two environment variables, `REACT_APP_GITHUB_CLIENT_ID` and `REACT_APP_GITHUB_CLIENT_SECRET`, for example in a `.env.local` file. Then:
+
+```bash
+npm install
+npm start
+```
+
+Note that Create React App embeds `REACT_APP_*` variables in the browser bundle, so the client secret is visible to anyone using the built app.
